@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-023501-6ADD-RieszWalkScalingLimitOnPowersOfFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X_t$ be the position at time $t$ of the half-line Riesz walk with initial state $\\Psi_0=(1,0)^\\mathsf{T}\\delta_0$, defined below. Define the closed self-similar set\n\n$$\nK=\\left\\{1-\\sum_{j=1}^{\\infty}\\frac{b_j}{4^j} : b_j\\in\\{0,1\\}\\text{ for every } j\\ge1\\right\\}.\n$$\n\nEquivalently, $K=\\frac13D+\\frac23\\subseteq[2/3,1]$, where $D$ is obtained from $[0,1]$ by deleting the middle two quarters of each interval at every stage and retaining the outer quarters.\n\nProve that the laws of $X_{4^n}/4^n$, for positive integers $n$, converge weakly as $n\\to\\infty$ to a Borel probability measure $\\nu$ on $\\mathbb R$ with\n\n$$\n\\nu(\\{0\\})=\\frac14,\\qquad \\operatorname{supp}\\nu=\\{0\\}\\cup K.\n$$\n\nThe convergence means that for every bounded continuous $f\\colon\\mathbb R\\to\\mathbb R$,\n\n$$\n\\lim_{n\\to\\infty}\\sum_{x=0}^{4^n}\\mu_{4^n}(x)\\,\n f\\!\\left(\\frac{x}{4^n}\\right)=\\int_{\\mathbb R}f\\,d\\nu.\n$$",
+          "title": "Hanaoka and Konno’s conjecture on the scaling limit of the Riesz walk",
+          "value": "The conjecture links the position law of a walk defined by a singular continuous spectral measure to a particular self-similar set in its macroscopic scaling limit."
+        },
+        "zh": {
+          "statement": "设 $X_t$ 是下述半直线 Riesz 游走在时刻 $t$ 的位置，初态为 $\\Psi_0=(1,0)^\\mathsf{T}\\delta_0$。定义闭自相似集\n\n$\nK=\\left\\{1-\\sum_{j=1}^{\\infty}\\frac{b_j}{4^j} : b_j\\in\\{0,1\\},\\quad j\\ge1\\right\\}.\n$\n\n等价地，$K=\\frac13D+\\frac23\\subseteq[2/3,1]$，其中 $D$ 从 $[0,1]$ 出发，每一步对当前每段区间四等分，保留外侧两个闭区间。\n\n证明当正整数 $n\\to\\infty$ 时，$X_{4^n}/4^n$ 的分布弱收敛到 $\\mathbb R$ 上的一个 Borel 概率测度 $\\nu$，满足\n\n$$\n\\nu(\\{0\\})=\\frac14,\\qquad \\operatorname{supp}\\nu=\\{0\\}\\cup K.\n$$\n\n这里的弱收敛指对每个有界连续函数 $f\\colon\\mathbb R\\to\\mathbb R$，都有\n\n$$\n\\lim_{n\\to\\infty}\\sum_{x=0}^{4^n}\\mu_{4^n}(x)\\,\n f\\!\\left(\\frac{x}{4^n}\\right)=\\int_{\\mathbb R}f\\,d\\nu.\n$$",
+          "title": "Hanaoka 与 Konno 关于 Riesz 游走尺度极限的猜想",
+          "value": "该猜想把奇异连续谱测度所定义的游走位置分布与其宏观尺度极限中的一个特定自相似集联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryota Hanaoka",
+          "Norio Konno"
+        ],
+        "locator": "Section Four, Conjecture Four dot Three on PDF page twelve and the description of the self-similar set through page thirteen of the third arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Hanaoka and Konno posed the scaling limit conjecture and proved the return probability at the origin. Trureturing proved the finite-time block probability identity in the immediately preceding conjecture.",
+        "revision": "f50f1675fca8c3f470a9a6b2ef987a9db40c016d",
+        "sha256": "590418f499fb385cc7ebf09bf764cac001b1daf7bbbf0378dace08b09e06ea87"
+      },
+      "state": "preparing",
+      "target_digest": "27da1bbc3b6d0bee5bad73c8b7f4910db9ab2bbfb7fb46cecf19308c595feace"
+    }
+  }
 }
