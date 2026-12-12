@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The walk is on $\\mathbb Z_{\\ge0}$. For the base-four Riesz measure, the moments $m_j$ for $j\\in\\mathbb Z$ are $m_0=1$ and $m_j=2^{-p}$ whenever $j=\\sum_{i=1}^{p}\\varepsilon_i4^{k_i}$ with $p\\ge1$, $k_1>\\cdots>k_p\\ge1$ and $\\varepsilon_i\\in\\{-1,1\\}$. All other moments are zero. Define the Carathéodory and Schur series and the real Verblunsky coefficients by",
+      "id": "riesz_moments",
+      "lean_fragment": "  let rieszProduct (count : ℕ) : LaurentPolynomial ℚ :=\n    ∏ k ∈ Finset.range count,\n      (1 + (1 / 2 : ℚ) • T ((4 : ℤ) ^ (k + 1)) +\n        (1 / 2 : ℚ) • T (-((4 : ℤ) ^ (k + 1))))\n  let rieszMoment (j : ℤ) : ℚ :=\n    (rieszProduct (Nat.log 4 j.natAbs + 1)).coeff j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF(z)=1+2\\sum_{j=1}^{\\infty}m_jz^j,\\qquad f_0(z)=\\frac{F(z)-1}{z(F(z)+1)},\\qquad\n\\alpha_k=f_k(0),\\qquad f_{k+1}(z)=\\frac{f_k(z)-\\alpha_k}{z(1-\\alpha_k f_k(z))}\\quad(k\\ge0).\n$$\n\nThe divisions by $z$ remove a zero constant term. Put $\\rho_k=\\sqrt{1-|\\alpha_k|^2}$. For $x\\ge0$ define $P_x$, use the boundary block $R_0$ at the origin, and for $x\\ge1$ define $R_x$ and $Q_x$ by the following matrices.",
+      "id": "schur_recursion",
+      "lean_fragment": "  let caratheodory : PowerSeries ℝ :=\n    PowerSeries.mk (fun k => if k = 0 then 1 else 2 * (rieszMoment (k : ℤ) : ℝ))\n  let seriesTail (coefficients : ℕ → ℝ) : PowerSeries ℝ :=\n    PowerSeries.mk fun k => coefficients (1 + k)\n  let schurZero : PowerSeries ℝ :=\n    seriesTail (fun k => PowerSeries.coeff k ((caratheodory - 1) * (caratheodory + 1)⁻¹))\n  let schurStep (f : PowerSeries ℝ) : PowerSeries ℝ :=\n    let a := PowerSeries.constantCoeff f\n    seriesTail (fun k => PowerSeries.coeff k ((f - PowerSeries.C a) * (1 - PowerSeries.C a * f)⁻¹))\n  let alpha (k : ℕ) : ℝ :=\n    PowerSeries.constantCoeff (Nat.rec (motive := fun _ => PowerSeries ℝ)\n      schurZero (fun _ previous => schurStep previous) k)\n  let rho (k : ℕ) : ℝ := Real.sqrt (1 - Complex.normSq (alpha k : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The divisions by $z$ remove a zero constant term. Put $\\rho_k=\\sqrt{1-|\\alpha_k|^2}$. For $x\\ge0$ define $P_x$, use the boundary block $R_0$ at the origin, and for $x\\ge1$ define $R_x$ and $Q_x$ by the following matrices.\n\n\n$$\n\\begin{aligned}\n R_0&=\\begin{pmatrix}\\alpha_0&\\rho_0\\\\ \\rho_0\\alpha_1&-\\alpha_0\\alpha_1\\end{pmatrix},&\n P_x&=\\begin{pmatrix}\\rho_{2x}\\rho_{2x+1}&-\\alpha_{2x}\\rho_{2x+1}\\\\0&0\\end{pmatrix},\\\\\n R_x&=\\begin{pmatrix}-\\alpha_{2x-1}\\alpha_{2x}&-\\alpha_{2x-1}\\rho_{2x}\\\\\n  \\rho_{2x}\\alpha_{2x+1}&-\\alpha_{2x}\\alpha_{2x+1}\\end{pmatrix},&\n Q_x&=\\begin{pmatrix}0&0\\\\ \\rho_{2x-1}\\alpha_{2x}&\\rho_{2x-1}\\rho_{2x}\\end{pmatrix}.\n\\end{aligned}\n$$",
+      "id": "transition_blocks",
+      "lean_fragment": "  let stayBlock (x : ℕ) : Matrix (Fin 2) (Fin 2) ℝ :=\n    if x = 0 then\n      !![alpha 0, rho 0;\n         rho 0 * alpha 1, -alpha 0 * alpha 1]\n    else\n      !![-alpha (2 * x - 1) * alpha (2 * x), -alpha (2 * x - 1) * rho (2 * x);\n         rho (2 * x) * alpha (2 * x + 1), -alpha (2 * x) * alpha (2 * x + 1)]\n  let rightShiftBlock (x : ℕ) : Matrix (Fin 2) (Fin 2) ℝ :=\n    !![rho (2 * x) * rho (2 * x + 1), -alpha (2 * x) * rho (2 * x + 1);\n       0, 0]\n  let leftShiftBlock (x : ℕ) : Matrix (Fin 2) (Fin 2) ℝ :=\n    !![0, 0;\n       rho (2 * x - 1) * alpha (2 * x), rho (2 * x - 1) * rho (2 * x)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing the left and right amplitudes at site $x$ as the column $\\Psi_t(x)=(\\Psi_t^L(x),\\Psi_t^R(x))^\\mathsf{T}$, start with $(1,0)^\\mathsf{T}$ at zero and the zero column elsewhere. For all integers $t,x\\ge0$ the evolution is\n\n$$\n\\Psi_{t+1}(x)=R_x\\Psi_t(x)+P_{x-1}\\Psi_t(x-1)+Q_{x+1}\\Psi_t(x+1).\n$$\n\nOmit the $P_{x-1}$ term at $x=0$. The position law is $\\mathbb P(X_t=x)=\\mu_t(x)=|\\Psi_t^L(x)|^2+|\\Psi_t^R(x)|^2$. The transition moves by at most one site in each step, so the law is supported on the sites $0\\le x\\le t$.",
+      "id": "initial_evolution_and_probability",
+      "lean_fragment": "  let step (v : ℕ → ℝ) (j : ℕ) : ℝ :=\n    let x := j / 2\n    let row : Fin 2 := Fin.ofNat 2 j\n    (∑ c : Fin 2, stayBlock x row c * v (2 * x + (c : ℕ))) +\n      (if x = 0 then 0 else\n        ∑ c : Fin 2, rightShiftBlock (x - 1) row c * v (2 * (x - 1) + (c : ℕ))) +\n      (∑ c : Fin 2, leftShiftBlock (x + 1) row c * v (2 * (x + 1) + (c : ℕ)))\n  let psi (t : ℕ) : ℕ → ℝ :=\n    Nat.rec (motive := fun _ => ℕ → ℝ) (Pi.single 0 1) (fun _ previous => step previous) t\n  let siteProb (t x : ℕ) : ℝ := psi t (2 * x) ^ 2 + psi t (2 * x + 1) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $X_t$ 是下述半直线 Riesz 游走在时刻 $t$ 的位置，初态为 $\\Psi_0=(1,0)^\\mathsf{T}\\delta_0$。定义闭自相似集\n\n$$\nK=\\left\\{1-\\sum_{j=1}^{\\infty}\\frac{b_j}{4^j} : b_j\\in\\{0,1\\},\\quad j\\ge1\\right\\}.\n$$\n\n等价地，$K=\\frac13D+\\frac23\\subseteq[2/3,1]$，其中 $D$ 从 $[0,1]$ 出发，每一步对当前每段区间四等分，保留外侧两个闭区间。",
+      "id": "positive_support_set",
+      "lean_fragment": "  let selfSimilarSupport : Set ℝ :=\n    {y | ∃ digits : ℕ → Bool,\n      y = 1 - (∑' k : ℕ, (if digits k then (1 : ℝ) else 0) / (4 : ℝ) ^ (k + 1))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the laws of $X_{4^n}/4^n$, for positive integers $n$, converge weakly as $n\\to\\infty$ to a Borel probability measure $\\nu$ on $\\mathbb R$ with\n\n$$\n\\nu(\\{0\\})=\\frac14,\\qquad \\operatorname{supp}\\nu=\\{0\\}\\cup K.\n$$",
+      "id": "limiting_measure_and_support",
+      "lean_fragment": "  ∃ ν : Measure ℝ, IsProbabilityMeasure ν ∧\n    ν ({0} : Set ℝ) = 1 / 4 ∧\n    ν ((({0} : Set ℝ) ∪ selfSimilarSupport)ᶜ) = 0 ∧\n    (∀ y ∈ selfSimilarSupport, ∀ r : ℝ, 0 < r → ν (Metric.ball y r) ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The convergence means that for every bounded continuous $f\\colon\\mathbb R\\to\\mathbb R$,\n\n$$\n\\lim_{n\\to\\infty}\\sum_{x=0}^{4^n}\\mu_{4^n}(x)\\,\n f\\!\\left(\\frac{x}{4^n}\\right)=\\int_{\\mathbb R}f\\,d\\nu.\n$$",
+      "id": "weak_convergence",
+      "lean_fragment": "  let normalizedExpectation (n : ℕ) (f : BoundedContinuousFunction ℝ ℝ) : ℝ :=\n    let t := (4 : ℕ) ^ (n + 1)\n    ∑ x ∈ Finset.range (t + 1), siteProb t x * f ((x : ℝ) / (t : ℝ))\n  ∃ ν : Measure ℝ, IsProbabilityMeasure ν ∧\n    ν ({0} : Set ℝ) = 1 / 4 ∧\n    ν ((({0} : Set ℝ) ∪ selfSimilarSupport)ᶜ) = 0 ∧\n    (∀ y ∈ selfSimilarSupport, ∀ r : ℝ, 0 < r → ν (Metric.ball y r) ≠ 0) ∧\n    ∀ f : BoundedContinuousFunction ℝ ℝ,\n      Filter.Tendsto (fun n => normalizedExpectation n f) Filter.atTop\n        (nhds (∫ y, f y ∂ν))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e19fd3adf1c852bf3b19422c8bd17b462c82527",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the half-line walk from its Riesz moments and the Schur recursion, starts it in the left component at the origin, and expresses weak convergence through bounded continuous real test functions. It specifies a mass of one quarter at the origin and the full positive support described by the authors.",
+      "credit": "Ryota Hanaoka and Norio Konno posed the scaling-limit conjecture and proved the return law at the origin. Trureturing established the finite-time block probability identity in the preceding conjecture.",
+      "motivation": "The conjecture asks for the macroscopic position law of the base-four Riesz walk sampled at positive powers of four. The spectral measure is singular continuous, and the proposed limiting law combines a point mass at the origin with mass on a closed self-similar subset of the positive real line.",
+      "statement": "Let $X_t$ be the position at time $t$ of the half-line Riesz walk with initial state $\\Psi_0=(1,0)^\\mathsf{T}\\delta_0$, defined below. Define the closed self-similar set\n\n$$\nK=\\left\\{1-\\sum_{j=1}^{\\infty}\\frac{b_j}{4^j} : b_j\\in\\{0,1\\}\\text{ for every } j\\ge1\\right\\}.\n$$\n\nEquivalently, $K=\\frac13D+\\frac23\\subseteq[2/3,1]$, where $D$ is obtained from $[0,1]$ by deleting the middle two quarters of each interval at every stage and retaining the outer quarters.\n\nProve that the laws of $X_{4^n}/4^n$, for positive integers $n$, converge weakly as $n\\to\\infty$ to a Borel probability measure $\\nu$ on $\\mathbb R$ with\n\n$$\n\\nu(\\{0\\})=\\frac14,\\qquad \\operatorname{supp}\\nu=\\{0\\}\\cup K.\n$$\n\nThe convergence means that for every bounded continuous $f\\colon\\mathbb R\\to\\mathbb R$,\n\n$$\n\\lim_{n\\to\\infty}\\sum_{x=0}^{4^n}\\mu_{4^n}(x)\\,\n f\\!\\left(\\frac{x}{4^n}\\right)=\\int_{\\mathbb R}f\\,d\\nu.\n$$",
+      "title": "Hanaoka and Konno’s conjecture on the scaling limit of the Riesz walk"
+    },
+    "zh": {
+      "contribution": "Lean 命题从 Riesz 矩和 Schur 递推定义半直线游走，初态集中在原点左分量，以所有有界连续实函数刻画弱收敛，并要求极限在原点的质量为四分之一、在正半轴上的支撑为原文描述的自相似集。",
+      "credit": "Ryota Hanaoka 与 Norio Konno 提出了尺度极限猜想，并证明了原点的返回概率律。Trureturing 证明了前一条猜想中的有限时刻分块概率恒等式。",
+      "motivation": "这项猜想研究底数为四的 Riesz 游走在四的正整数幂时刻归一化后的位置分布。游走的谱测度是奇异连续的，作者提出的极限律在原点有原子，其余质量集中在正实轴上的一个闭自相似集。",
+      "statement": "设 $X_t$ 是下述半直线 Riesz 游走在时刻 $t$ 的位置，初态为 $\\Psi_0=(1,0)^\\mathsf{T}\\delta_0$。定义闭自相似集\n\n$$\nK=\\left\\{1-\\sum_{j=1}^{\\infty}\\frac{b_j}{4^j} : b_j\\in\\{0,1\\},\\quad j\\ge1\\right\\}.\n$$\n\n等价地，$K=\\frac13D+\\frac23\\subseteq[2/3,1]$，其中 $D$ 从 $[0,1]$ 出发，每一步对当前每段区间四等分，保留外侧两个闭区间。\n\n证明当正整数 $n\\to\\infty$ 时，$X_{4^n}/4^n$ 的分布弱收敛到 $\\mathbb R$ 上的一个 Borel 概率测度 $\\nu$，满足\n\n$$\n\\nu(\\{0\\})=\\frac14,\\qquad \\operatorname{supp}\\nu=\\{0\\}\\cup K.\n$$\n\n这里的弱收敛指对每个有界连续函数 $f\\colon\\mathbb R\\to\\mathbb R$，都有\n\n$$\n\\lim_{n\\to\\infty}\\sum_{x=0}^{4^n}\\mu_{4^n}(x)\\,\n f\\!\\left(\\frac{x}{4^n}\\right)=\\int_{\\mathbb R}f\\,d\\nu.\n$$",
+      "title": "Hanaoka 与 Konno 关于 Riesz 游走尺度极限的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-023501-6ADD-RieszWalkScalingLimitOnPowersOfFour",
+  "review_scope": {
+    "boundary_cases": "The origin uses its separate matrix and atom. The first sampled time is four, site sums include both ends, and the two endpoints of the self-similar set are supplied by the two constant digit sequences.",
+    "correspondence": {
+      "conclusion": "A Borel probability law is the weak limit along those times. It has the stipulated origin atom and the specified positive self-similar support, with weak convergence tested by every bounded continuous real function.",
+      "correspondence": "The closed union has zero complement mass and every positive-set point has positive mass in every open ball. The origin atom adds the remaining support point. These are the support conditions written in the frozen manuscript.",
+      "definitions": "The frozen equations pair with the signed Riesz coefficients, formal Carathéodory and Schur series, real CGMV blocks, site masses and binary-digit closed set in Lean.",
+      "hypotheses": "The source fixes the half-line base-four walk and the left initial component at the origin. The sequence starts at the first positive power of four. The preceding conjectures supply motivation for the numbered limit statement.",
+      "reviewer": "site-review-le6YbPYNi_j5_b5v7EuMoqTGgE49YDzb9h0JRvXtNHA",
+      "scope": "The proof direction affirms the numbered conjecture as phrased in the frozen manuscript. The neighboring finite-time conjectures and the paper’s general-base and arbitrary-start questions have their own scopes.",
+      "source_statement": "The original assertion is Hanaoka and Konno’s Conjecture Four dot Three on PDF page twelve, with the constructive description of the self-similar set through page thirteen of the third arXiv version."
+    },
+    "dependencies": "The paper supplies the Riesz moments, CGMV definition and return law. Mathlib supplies the formal series, finite matrices, Borel measures, integration and limit notation used by the frozen Lean target.",
+    "domains": "Natural times and sites describe the half-line, integer indices specify moments, and real amplitudes follow from the symmetry of the Riesz measure. The limit is a probability measure on the Borel real line.",
+    "nonvacuity": "The source data determine the walk and its initial unit state. The target requires one common limit measure for all the tests, with full mass on the specified closed union and the given atom.",
+    "preparer": "site-publication-1e19fd3adf1c852bf3b19422c8bd17b462c82527",
+    "reviewer": "site-review-le6YbPYNi_j5_b5v7EuMoqTGgE49YDzb9h0JRvXtNHA",
+    "source_sha256": "a6d5b1e5a343defe9d2cf04410359e24d51a2e55be19920a6698e6b9610114a1",
+    "target_digest": "27da1bbc3b6d0bee5bad73c8b7f4910db9ab2bbfb7fb46cecf19308c595feace"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryota Hanaoka",
+      "Norio Konno"
+    ],
+    "locator": "Section Four, Conjecture Four dot Three on PDF page twelve and the description of the self-similar set through page thirteen of the third arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Hanaoka and Konno posed the scaling limit conjecture and proved the return probability at the origin. Trureturing proved the finite-time block probability identity in the immediately preceding conjecture.",
+    "revision": "1e19fd3adf1c852bf3b19422c8bd17b462c82527",
+    "sha256": "a6d5b1e5a343defe9d2cf04410359e24d51a2e55be19920a6698e6b9610114a1"
+  },
+  "source_digest": "a6d5b1e5a343defe9d2cf04410359e24d51a2e55be19920a6698e6b9610114a1",
+  "sources": {
+    "README.md": {
+      "sha256": "a6d5b1e5a343defe9d2cf04410359e24d51a2e55be19920a6698e6b9610114a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen LaurentPolynomial MeasureTheory\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let rieszProduct (count : ℕ) : LaurentPolynomial ℚ :=\n    ∏ k ∈ Finset.range count,\n      (1 + (1 / 2 : ℚ) • T ((4 : ℤ) ^ (k + 1)) +\n        (1 / 2 : ℚ) • T (-((4 : ℤ) ^ (k + 1))))\n  let rieszMoment (j : ℤ) : ℚ :=\n    (rieszProduct (Nat.log 4 j.natAbs + 1)).coeff j\n  let caratheodory : PowerSeries ℝ :=\n    PowerSeries.mk (fun k => if k = 0 then 1 else 2 * (rieszMoment (k : ℤ) : ℝ))\n  let seriesTail (coefficients : ℕ → ℝ) : PowerSeries ℝ :=\n    PowerSeries.mk fun k => coefficients (1 + k)\n  let schurZero : PowerSeries ℝ :=\n    seriesTail (fun k => PowerSeries.coeff k ((caratheodory - 1) * (caratheodory + 1)⁻¹))\n  let schurStep (f : PowerSeries ℝ) : PowerSeries ℝ :=\n    let a := PowerSeries.constantCoeff f\n    seriesTail (fun k => PowerSeries.coeff k ((f - PowerSeries.C a) * (1 - PowerSeries.C a * f)⁻¹))\n  let alpha (k : ℕ) : ℝ :=\n    PowerSeries.constantCoeff (Nat.rec (motive := fun _ => PowerSeries ℝ)\n      schurZero (fun _ previous => schurStep previous) k)\n  let rho (k : ℕ) : ℝ := Real.sqrt (1 - Complex.normSq (alpha k : ℂ))\n  let stayBlock (x : ℕ) : Matrix (Fin 2) (Fin 2) ℝ :=\n    if x = 0 then\n      !![alpha 0, rho 0;\n         rho 0 * alpha 1, -alpha 0 * alpha 1]\n    else\n      !![-alpha (2 * x - 1) * alpha (2 * x), -alpha (2 * x - 1) * rho (2 * x);\n         rho (2 * x) * alpha (2 * x + 1), -alpha (2 * x) * alpha (2 * x + 1)]\n  let rightShiftBlock (x : ℕ) : Matrix (Fin 2) (Fin 2) ℝ :=\n    !![rho (2 * x) * rho (2 * x + 1), -alpha (2 * x) * rho (2 * x + 1);\n       0, 0]\n  let leftShiftBlock (x : ℕ) : Matrix (Fin 2) (Fin 2) ℝ :=\n    !![0, 0;\n       rho (2 * x - 1) * alpha (2 * x), rho (2 * x - 1) * rho (2 * x)]\n  let step (v : ℕ → ℝ) (j : ℕ) : ℝ :=\n    let x := j / 2\n    let row : Fin 2 := Fin.ofNat 2 j\n    (∑ c : Fin 2, stayBlock x row c * v (2 * x + (c : ℕ))) +\n      (if x = 0 then 0 else\n        ∑ c : Fin 2, rightShiftBlock (x - 1) row c * v (2 * (x - 1) + (c : ℕ))) +\n      (∑ c : Fin 2, leftShiftBlock (x + 1) row c * v (2 * (x + 1) + (c : ℕ)))\n  let psi (t : ℕ) : ℕ → ℝ :=\n    Nat.rec (motive := fun _ => ℕ → ℝ) (Pi.single 0 1) (fun _ previous => step previous) t\n  let siteProb (t x : ℕ) : ℝ := psi t (2 * x) ^ 2 + psi t (2 * x + 1) ^ 2\n  let selfSimilarSupport : Set ℝ :=\n    {y | ∃ digits : ℕ → Bool,\n      y = 1 - (∑' k : ℕ, (if digits k then (1 : ℝ) else 0) / (4 : ℝ) ^ (k + 1))}\n  let normalizedExpectation (n : ℕ) (f : BoundedContinuousFunction ℝ ℝ) : ℝ :=\n    let t := (4 : ℕ) ^ (n + 1)\n    ∑ x ∈ Finset.range (t + 1), siteProb t x * f ((x : ℝ) / (t : ℝ))\n  ∃ ν : Measure ℝ, IsProbabilityMeasure ν ∧\n    ν ({0} : Set ℝ) = 1 / 4 ∧\n    ν ((({0} : Set ℝ) ∪ selfSimilarSupport)ᶜ) = 0 ∧\n    (∀ y ∈ selfSimilarSupport, ∀ r : ℝ, 0 < r → ν (Metric.ball y r) ≠ 0) ∧\n    ∀ f : BoundedContinuousFunction ℝ ℝ,\n      Filter.Tendsto (fun n => normalizedExpectation n f) Filter.atTop\n        (nhds (∫ y, f y ∂ν))\n",
+    "state": "preparing",
+    "target_digest": "27da1bbc3b6d0bee5bad73c8b7f4910db9ab2bbfb7fb46cecf19308c595feace"
+  },
+  "target_id": "proposition"
+}

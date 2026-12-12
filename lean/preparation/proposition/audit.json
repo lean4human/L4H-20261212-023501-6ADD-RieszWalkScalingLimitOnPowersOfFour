@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For a nonzero index, put L equal to the integer base-four logarithm of its magnitude. Any expansion with top exponent at least L plus two has magnitude exceeding the index even after maximal lower cancellation. At index zero only the empty digit choice contributes.",
+      "clause": "riesz_moments",
+      "conclusion": "Signed expansions are unique by dominance of the largest power, so zero has coefficient one, representable nonzero indices have the prescribed weight, and other indices vanish.",
+      "definitions": "The Laurent coefficient expands over distinct powers of four with digit zero or a signed unit choice, each nonzero choice contributing one half.",
+      "dependencies": "The product and signed moments come from PDF page three, Section Two and Equation One. This clause uses only finite Laurent polynomial operations from Mathlib.",
+      "hypotheses": "The base and all factors are fixed by the Riesz measure in Section Two. The statement quantifies over a specific walk without a freely chosen spectral measure.",
+      "nonvacuity": "The finite coefficient is defined for each integer, including negative indices and zero, and its symmetric coefficients define the specific real series used in the walk.",
+      "quantifiers": "The moment index ranges over all integers. The finite product index starts at zero and its first factor uses the first positive power of four.",
+      "scope_and_credit": "Hanaoka and Konno define these moments in the original paper. The associated spectral measure fixes the walk used in their scaling-limit conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial denominator before shifting has constant coefficient two. At later steps the Schur numerator has zero constant coefficient, and the denominator has positive constant coefficient for the Riesz measure with infinite support.",
+      "clause": "schur_recursion",
+      "conclusion": "Taking the constant coefficient after each iteration gives the specified Verblunsky coefficient. The square root uses its complex norm squared, which is its square in this real case.",
+      "definitions": "The Carathéodory series has constant coefficient one and doubles the positive moments. The initial and subsequent series quotients use formal inversion and a one-place coefficient shift.",
+      "dependencies": "This uses the CGMV formulas on PDF page two and the real Riesz series on page three. Lean represents the series and their coefficients with Mathlib.",
+      "hypotheses": "The signed-moment symmetry makes the coefficients real and permits the same real form of the Schur recursion, including where the general complex formulas use conjugates.",
+      "nonvacuity": "The infinite support of the Riesz probability measure gives Schur parameters in the open unit disk, so the formal denominators describe the intended series.",
+      "quantifiers": "The coefficients are generated at every nonnegative index by iterating the Schur step from the initial Schur series, with the first index at zero.",
+      "scope_and_credit": "The recursion is part of the definition of the walk. The source attributes the CGMV construction to Cantero, Grünbaum, Moral and Velázquez.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch at zero uses the displayed boundary matrix with coefficients zero and one as indices. Negative location indices never occur in any used block.",
+      "clause": "transition_blocks",
+      "conclusion": "The Lean blocks give the same products, signs, indices and zeros entry by entry, including the positive off-diagonal entry at the origin.",
+      "definitions": "The matrices give the local contributions of the current site, its left neighbor and its right neighbor, with two rows and columns in left and right order.",
+      "dependencies": "The displayed block matrix on PDF page two fixes the direction of each shift. Lean uses Mathlib two-by-two matrices to implement its blocks.",
+      "hypotheses": "All coefficients in this base-four case are real, so every conjugated entry of the general CGMV matrix takes the indicated real coefficient.",
+      "nonvacuity": "The explicit origin branch and the positive-site formulas determine an operator on all amplitude coordinates of the half-line walk.",
+      "quantifiers": "The right-shift block is specified for every nonnegative site, the ordinary stay and left-shift blocks for positive sites, and the boundary stay block at zero.",
+      "scope_and_credit": "This is the real specialization of the transition specified by Hanaoka and Konno in their definition of the Riesz walk.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin omits the left-neighbor term. The one-site range of each step and the initial singleton imply that sites above the time have zero amplitude.",
+      "clause": "initial_evolution_and_probability",
+      "conclusion": "The recurrence advances from the previous state, takes the right-shift block from the left neighbor and the left-shift block from the right neighbor, and gives the displayed site law.",
+      "definitions": "The flattened coordinate splits into site and parity. The step sums the three allowed matrix contributions, and the position probability is the sum of the two squared real amplitudes.",
+      "dependencies": "The evolution and probability formulas come from PDF page two, and the fixed initial state is repeated in Conjecture Four dot Three on page twelve.",
+      "hypotheses": "The single nonzero initial amplitude is one in the left component at site zero, as specified in the conjecture and the frozen manuscript.",
+      "nonvacuity": "The recursion starts from a unit state. The defining CGMV evolution preserves its norm and the squared-amplitude sum gives the normalized position law.",
+      "quantifiers": "The evolution recurrence applies at all natural times and all natural sites. Each site has two amplitudes with indices twice the site and its successor.",
+      "scope_and_credit": "This is the half-line walk of the two authors with their specified initial state. Its return law at the origin is a separate result in their paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero sequence gives one, and the all-one sequence gives two thirds. The convergent geometric sum rules out zero and places all points between those endpoints.",
+      "clause": "positive_support_set",
+      "conclusion": "The Boolean sequence and the convergent series in Lean give all and only points of the closed affine set described through PDF page thirteen.",
+      "definitions": "The set consists of one minus a base-four series with digits zero or one. The affine image of the outer-quarter Cantor set gives the same set.",
+      "dependencies": "PDF page thirteen constructs the outer-quarter set via its right endpoints. The affine map changes its digit coefficient from three to one.",
+      "hypotheses": "The source uses the limit of normalized positive-mass block locations for base four. No choice of one particular digit sequence is fixed.",
+      "nonvacuity": "Both endpoints occur. Uniform convergence of the digit sums on the compact product of binary choices gives a compact set with the required closed support candidate.",
+      "quantifiers": "Each member of the set has a choice of a binary digit at every positive exponent, with the Lean digit at index zero supplying the digit at exponent one.",
+      "scope_and_credit": "The frozen target uses the authors’ self-similar set for the positive support. This set description does not specify masses for its individual points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin is separated from the positive set by a gap. The closed union and universal positive-radius condition also account for the endpoints of the positive set.",
+      "clause": "limiting_measure_and_support",
+      "conclusion": "The singleton mass is one quarter. The mass outside the closed union vanishes, the atom places zero in the support, and the ball test places each positive-set point in the support.",
+      "definitions": "The measure is on the real Borel space. The closed union has full mass by the complement clause, and nonzero mass in every ball characterizes support membership.",
+      "dependencies": "Conjecture Four dot Three and its explanation identify the measure shape. Theorem Three dot One and Corollary Three dot Four provide the finite-time return mass at the origin.",
+      "hypotheses": "The measure is for the fixed base-four walk starting in the left component at zero. The numbered conjecture directly states the proposed limit and the following page identifies the set.",
+      "nonvacuity": "A probability law with the prescribed atom must have three quarters of its mass outside the origin. The positive-radius test makes the stated support requirement substantive.",
+      "quantifiers": "One probability measure on the real line is existentially quantified. Every point of the positive set and every positive radius are covered by the support test.",
+      "scope_and_credit": "The original conjecture belongs to Hanaoka and Konno. The full positive support is the manuscript interpretation of their positive-location limit in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean starts the natural index at zero and uses its successor as exponent, so the first time is four. The finite sum includes the origin and the site equal to time.",
+      "clause": "weak_convergence",
+      "conclusion": "The at-top limit of the sums to the neighborhood of the integral is the bounded continuous test-function criterion for convergence in law on the real line.",
+      "definitions": "The discrete integral weights each normalized position by its site probability. The limiting expression is the integral of the same test function against the proposed measure.",
+      "dependencies": "The displayed limit is on PDF page twelve. The finite expectation uses the one-site propagation of the Section Two walk and the standard weak convergence criterion.",
+      "hypotheses": "Sampling uses the four raised to each positive integer exponent and the position is divided by that same time. The law comes from the fixed walk and fixed initial state.",
+      "nonvacuity": "The tests include constants and bounded continuous functions distinguishing separated parts of the support. Each test is integrable against a real probability measure.",
+      "quantifiers": "For the same existentially quantified limiting probability measure the target tests convergence against every bounded continuous function from the real line to itself.",
+      "scope_and_credit": "The asymptotic assertion is Conjecture Four dot Three. The fixed Trureturing result proves the preceding finite-time block identity, which supplies related evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bfc92994e87c7a95b69f1bfda8e4a0f4937e494dd89f761c29bf263b68a03f56",
+  "repository": "lean4human/L4H-20261212-023501-6ADD-RieszWalkScalingLimitOnPowersOfFour",
+  "reviewer_operation": "site-review-le6YbPYNi_j5_b5v7EuMoqTGgE49YDzb9h0JRvXtNHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "PDF pages two and three define the half-line CGMV walk, the signed Riesz moments and its real Schur coefficients. The numbered conjecture on page twelve fixes the initial state, the time subsequence, the normalization and the limit-law assertion. The subsequent construction on page thirteen identifies the positive set through the limit of all positive block locations, read here as the positive support of the limit law. The frozen text and Lean cover both support directions, the origin atom and weak convergence. The preceding conjectures motivate this statement. The article gives no formula for the distribution of the remaining mass within the self-similar set.",
+  "source_digest": "a6d5b1e5a343defe9d2cf04410359e24d51a2e55be19920a6698e6b9610114a1",
+  "target_id": "proposition"
+}
