@@ -57,6 +57,39 @@ $$
 
 Omit the $P_{x-1}$ term at $x=0$. The position law is $\mathbb P(X_t=x)=\mu_t(x)=|\Psi_t^L(x)|^2+|\Psi_t^R(x)|^2$. The transition moves by at most one site in each step, so the law is supported on the sites $0\le x\le t$.
 
+## Source attribution
+
+Authors: Ryota Hanaoka, Norio Konno
+
+Location: Section Four, Conjecture Four dot Three on PDF page twelve and the description of the self-similar set through page thirteen of the third arXiv version.
+
+Hanaoka and Konno posed the scaling limit conjecture and proved the return probability at the origin. Trureturing proved the finite-time block probability identity in the immediately preceding conjecture.
+
+Previous manuscript commit: `f50f1675fca8c3f470a9a6b2ef987a9db40c016d`
+
+## 中文题面
+
+设 $X_t$ 是下述半直线 Riesz 游走在时刻 $t$ 的位置，初态为 $\Psi_0=(1,0)^\mathsf{T}\delta_0$。定义闭自相似集
+
+$$
+K=\left\{1-\sum_{j=1}^{\infty}\frac{b_j}{4^j} : b_j\in\{0,1\},\quad j\ge1\right\}.
+$$
+
+等价地，$K=\frac13D+\frac23\subseteq[2/3,1]$，其中 $D$ 从 $[0,1]$ 出发，每一步对当前每段区间四等分，保留外侧两个闭区间。
+
+证明当正整数 $n\to\infty$ 时，$X_{4^n}/4^n$ 的分布弱收敛到 $\mathbb R$ 上的一个 Borel 概率测度 $\nu$，满足
+
+$$
+\nu(\{0\})=\frac14,\qquad \operatorname{supp}\nu=\{0\}\cup K.
+$$
+
+这里的弱收敛指对每个有界连续函数 $f\colon\mathbb R\to\mathbb R$，都有
+
+$$
+\lim_{n\to\infty}\sum_{x=0}^{4^n}\mu_{4^n}(x)\,
+ f\!\left(\frac{x}{4^n}\right)=\int_{\mathbb R}f\,d\nu.
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
