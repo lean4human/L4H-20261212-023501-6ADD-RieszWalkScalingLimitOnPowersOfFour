@@ -24,6 +24,30 @@
           "value": "该猜想把奇异连续谱测度所定义的游走位置分布与其宏观尺度极限中的一个特定自相似集联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The origin uses its separate matrix and atom. The first sampled time is four, site sums include both ends, and the two endpoints of the self-similar set are supplied by the two constant digit sequences.",
+        "correspondence": {
+          "conclusion": "A Borel probability law is the weak limit along those times. It has the stipulated origin atom and the specified positive self-similar support, with weak convergence tested by every bounded continuous real function.",
+          "correspondence": "The closed union has zero complement mass and every positive-set point has positive mass in every open ball. The origin atom adds the remaining support point. These are the support conditions written in the frozen manuscript.",
+          "definitions": "The frozen equations pair with the signed Riesz coefficients, formal Carathéodory and Schur series, real CGMV blocks, site masses and binary-digit closed set in Lean.",
+          "hypotheses": "The source fixes the half-line base-four walk and the left initial component at the origin. The sequence starts at the first positive power of four. The preceding conjectures supply motivation for the numbered limit statement.",
+          "reviewer": "site-review-le6YbPYNi_j5_b5v7EuMoqTGgE49YDzb9h0JRvXtNHA",
+          "scope": "The proof direction affirms the numbered conjecture as phrased in the frozen manuscript. The neighboring finite-time conjectures and the paper’s general-base and arbitrary-start questions have their own scopes.",
+          "source_statement": "The original assertion is Hanaoka and Konno’s Conjecture Four dot Three on PDF page twelve, with the constructive description of the self-similar set through page thirteen of the third arXiv version."
+        },
+        "dependencies": "The paper supplies the Riesz moments, CGMV definition and return law. Mathlib supplies the formal series, finite matrices, Borel measures, integration and limit notation used by the frozen Lean target.",
+        "domains": "Natural times and sites describe the half-line, integer indices specify moments, and real amplitudes follow from the symmetry of the Riesz measure. The limit is a probability measure on the Borel real line.",
+        "evidence": {
+          "audit_sha256": "d88b69fd92fe76fd2f7abbbbf89d5a3431696615959b058371b9a42313ca81c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bfc92994e87c7a95b69f1bfda8e4a0f4937e494dd89f761c29bf263b68a03f56"
+        },
+        "nonvacuity": "The source data determine the walk and its initial unit state. The target requires one common limit measure for all the tests, with full mass on the specified closed union and the given atom.",
+        "preparer": "site-publication-1e19fd3adf1c852bf3b19422c8bd17b462c82527",
+        "reviewer": "site-review-le6YbPYNi_j5_b5v7EuMoqTGgE49YDzb9h0JRvXtNHA",
+        "source_sha256": "a6d5b1e5a343defe9d2cf04410359e24d51a2e55be19920a6698e6b9610114a1",
+        "target_digest": "27da1bbc3b6d0bee5bad73c8b7f4910db9ab2bbfb7fb46cecf19308c595feace"
+      },
       "source": {
         "authors": [
           "Ryota Hanaoka",
@@ -35,7 +59,7 @@
         "revision": "1e19fd3adf1c852bf3b19422c8bd17b462c82527",
         "sha256": "a6d5b1e5a343defe9d2cf04410359e24d51a2e55be19920a6698e6b9610114a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27da1bbc3b6d0bee5bad73c8b7f4910db9ab2bbfb7fb46cecf19308c595feace"
     }
   }
